@@ -4,6 +4,12 @@
 
 DayPin is a native, local-first countdown app for macOS. This repository is an early MVP built with Swift, SwiftUI and AppKit. It currently supports a menu bar popover, event creation and editing, search, pinning, deletion, date countdowns and local JSON persistence.
 
+## Menu bar example
+
+> ✈️ Summer Trip · 还剩 21 天
+
+The label says “21 days left.” Click the icon or event name to open the event panel. Click the countdown to cycle through days, weeks and days, years/months/days, and the target date.
+
 ## Requirements
 
 - macOS 26 or later
