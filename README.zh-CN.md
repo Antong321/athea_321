@@ -1,4 +1,4 @@
-# DayPin · 时光钉
+# DayPin
 
 **把每一个值得期待的日子，钉在你的 Mac 上。**
 
@@ -16,7 +16,7 @@ DayPin 是面向 macOS 的原生离线倒数日应用。当前 MVP 提供状态�
 open work/build/DayPin.app
 ```
 
-当前开发机只有 Command Line Tools，没有完整 Xcode。脚本使用现有 SDK，构建当前机器架构，暂不生成 Universal 发布包。
+运行 `./Scripts/build.sh --universal` 可使用 macOS 命令行工具生成同时支持 Apple Silicon 和 Intel 的应用。发布包使用 ad-hoc 签名，未经过 Apple 公证。
 
 ## 隐私
 

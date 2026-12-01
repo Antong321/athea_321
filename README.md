@@ -1,4 +1,4 @@
-# DayPin · 时光钉
+# DayPin
 
 **Pin your important days, beautifully.**
 
@@ -16,7 +16,7 @@ DayPin is a native, local-first countdown app for macOS. This repository is an e
 open work/build/DayPin.app
 ```
 
-The current development machine has Command Line Tools but not full Xcode. The build uses the installed SDK and targets the current architecture; it is not yet a Universal release build.
+Run `./Scripts/build.sh --universal` to build for Apple Silicon and Intel with the macOS Command Line Tools. Release builds are ad-hoc signed and are not notarized.
 
 ## Privacy
 

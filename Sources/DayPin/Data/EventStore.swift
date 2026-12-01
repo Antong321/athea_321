@@ -3,6 +3,7 @@ import Foundation
 @MainActor
 final class EventStore: ObservableObject {
     @Published private(set) var events: [DayPinEvent] = []
+    var onChange: (() -> Void)?
     private let fileURL: URL
 
     init(fileURL: URL? = nil) {
@@ -21,17 +22,20 @@ final class EventStore: ObservableObject {
             events.append(event)
         }
         persist()
+        onChange?()
     }
 
     func delete(_ event: DayPinEvent) {
         events.removeAll { $0.id == event.id }
         persist()
+        onChange?()
     }
 
     func togglePin(_ event: DayPinEvent) {
         guard let index = events.firstIndex(where: { $0.id == event.id }) else { return }
         events[index].isPinned.toggle()
         persist()
+        onChange?()
     }
 
     private func load() {

@@ -12,7 +12,7 @@ cat > "$APP/Contents/Info.plist" <<'PLIST'
 <key>CFBundleExecutable</key><string>DayPin</string>
 <key>CFBundleIdentifier</key><string>app.daypin.DayPin</string>
 <key>CFBundleName</key><string>DayPin</string>
-<key>CFBundleDisplayName</key><string>DayPin · 时光钉</string>
+<key>CFBundleDisplayName</key><string>DayPin</string>
 <key>CFBundlePackageType</key><string>APPL</string>
 <key>CFBundleShortVersionString</key><string>0.1.0</string>
 <key>CFBundleVersion</key><string>1</string>
@@ -21,10 +21,23 @@ cat > "$APP/Contents/Info.plist" <<'PLIST'
 <key>LSUIElement</key><true/>
 </dict></plist>
 PLIST
-swiftc -swift-version 5 -O -framework AppKit -framework SwiftUI \
-  "$ROOT/Sources/DayPin/Domain/DayPinEvent.swift" \
-  "$ROOT/Sources/DayPin/Data/EventStore.swift" \
-  "$ROOT/Sources/DayPin/App/DayPinApp.swift" \
-  -o "$APP/Contents/MacOS/DayPin"
+sources=(
+  "$ROOT/Sources/DayPin/Domain/DayPinEvent.swift"
+  "$ROOT/Sources/DayPin/Data/EventStore.swift"
+  "$ROOT/Sources/DayPin/App/DayPinApp.swift"
+)
+sdk="$(xcrun --sdk macosx --show-sdk-path)"
+architectures=("$(uname -m)")
+if [[ "${1:-}" == "--universal" ]]; then
+  architectures=(arm64 x86_64)
+fi
+slices=()
+for arch in "${architectures[@]}"; do
+  slice="$OUT/DayPin-$arch"
+  xcrun swiftc -swift-version 5 -O -sdk "$sdk" -target "$arch-apple-macosx26.0" \
+    -framework AppKit -framework SwiftUI "${sources[@]}" -o "$slice"
+  slices+=("$slice")
+done
+xcrun lipo -create "${slices[@]}" -output "$APP/Contents/MacOS/DayPin"
 codesign --force --deep --sign - "$APP"
 echo "Built $APP"
